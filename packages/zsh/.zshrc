@@ -4,6 +4,7 @@
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME=""  # Disable oh-my-zsh theme (using zinit's Pure theme instead)
+DISABLE_AUTO_TITLE="true"  # No terminal titles, see Pure below
 
 # CASE_SENSITIVE="true"
 # HYPHEN_INSENSITIVE="true"
@@ -55,6 +56,8 @@ if [[ "$(uname)" == "Darwin" ]]; then
     # Pure theme (load immediately - it's a prompt)
     zinit ice pick"async.zsh" src"pure.zsh"
     zinit light sindresorhus/pure
+    # Pure has no option for it: titles flash on every command
+    prompt_pure_set_title() { :; }
 
     # Autosuggestions - turbo mode loads AFTER prompt appears
     zinit ice wait lucid atload"_zsh_autosuggest_start"
