@@ -119,6 +119,9 @@ export PATH=$PATH:$GOPATH/bin
 # Rust PATH
 export PATH=$PATH:$HOME/.cargo/bin
 
+# EDITOR
+export EDITOR="nvim"
+
 # secrets
 if ! [ -f ~/.zsh_secrets ]; then
   echo "Secrets file not found"
